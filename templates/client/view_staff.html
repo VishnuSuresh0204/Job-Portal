@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage Staff | Job Board{% endblock %}
+
+{% block content %}
+<!-- Hero Area Start-->
+<div class="slider-area">
+    <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Team Management</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Area End -->
+
+<div class="job-listing-area pt-80 pb-120" style="background: #f4f6f9;">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="row mb-50">
+            <div class="col-12 d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 style="color: #28395a; font-weight: 700; margin-bottom: 5px;">Manage Staff</h2>
+                    <p style="color: #707b8e; font-size: 14px; margin-bottom: 0;">View and manage your team members and their roles.</p>
+                </div>
+                <a href="{% url 'add_staff' %}" class="btn" style="background: #fb246a; color: #fff; padding: 12px 25px; border-radius: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(251, 36, 106, 0.2);">
+                    <i class="fas fa-plus mr-2"></i> Add Team Member
+                </a>
+            </div>
+        </div>
+
+        {% if staff_members %}
+        <!-- Staff Table -->
+        <div class="premium-table-wrapper" style="background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden;">
+            <div class="table-responsive">
+                <table class="table mb-0 premium-table">
+                    <thead style="background: #f8faff; border-bottom: 2px solid #e1e8f5;">
+                        <tr>
+                            <th class="border-0 py-4 px-4 font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Team Member</th>
+                            <th class="border-0 py-4 px-4 font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Role / Designation</th>
+                            <th class="border-0 py-4 px-4 font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Contact Info</th>
+                            <th class="border-0 py-4 px-4 font-weight-600 text-center" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Added On</th>
+                            <th class="border-0 py-4 px-4 text-right font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for staff in staff_members %}
+                        <tr class="premium-row" style="transition: all 0.3s ease; border-bottom: 1px solid #f4f6f9;">
+                            <td class="py-4 px-4 align-middle">
+                                <div class="d-flex align-items-center">
+                                    <div class="user-avatar" style="width: 45px; height: 45px; background: rgba(40, 57, 90, 0.1); color: #28395a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin-right: 15px;">
+                                        {{ staff.name|make_list|first|upper }}
+                                    </div>
+                                    <div>
+                                        <span class="d-block font-weight-bold" style="color: #28395a; font-size: 16px; margin-bottom: 2px;">{{ staff.name }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 align-middle">
+                                <span style="background: rgba(23, 162, 184, 0.1); color: #117a8b; border: 1px solid rgba(23, 162, 184, 0.2); padding: 6px 15px; border-radius: 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                                    {{ staff.designation }}
+                                </span>
+                            </td>
+                            <td class="py-4 px-4 align-middle">
+                                <div style="color: #506172; font-size: 14px; margin-bottom: 4px;">
+                                    <i class="fas fa-envelope text-muted mr-2" style="width: 14px;"></i>{{ staff.email }}
+                                </div>
+                                <div style="color: #506172; font-size: 14px;">
+                                    <i class="fas fa-phone-alt text-muted mr-2" style="width: 14px;"></i>{{ staff.phone }}
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 align-middle text-center">
+                                <div style="color: #506172; font-size: 14px; font-weight: 500;">
+                                    {{ staff.created_at|date:"d M Y" }}
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 align-middle text-right">
+                                <a href="{% url 'edit_staff' staff.id %}" class="btn-edit-staff" title="Edit Staff Member">
+                                    <i class="fas fa-edit mr-1"></i> Edit
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-100" style="background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <div style="opacity: 0.2;">
+                <i class="fas fa-users fa-5x mb-4" style="color: #28395a;"></i>
+                <h3 style="color: #28395a; font-weight: 700;">No Team Members Yet</h3>
+                <p style="color: #707b8e; font-size: 16px;">Build your team by adding your first staff member.</p>
+            </div>
+            <a href="{% url 'add_staff' %}" class="btn mt-4 shadow-sm" style="background: #fb246a; color: #fff; padding: 12px 30px; border-radius: 8px; font-weight: 600;">
+                <i class="fas fa-plus mr-2"></i>Add Staff Member
+            </a>
+        </div>
+        {% endif %}
+        
+        <div class="mt-50 text-center">
+            <a href="{% url 'client_dashboard' %}" class="btn" style="background: #28395a; color: #fff; padding: 15px 40px; border-radius: 5px; font-weight: 600; text-transform: uppercase;">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .premium-row:hover {
+        background: #f8faff !important;
+        transform: scale(1.01);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+    
+    .btn-edit-staff {
+        background: #fff;
+        color: #28395a;
+        border: 1px solid #e1e8f5;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+    
+    .btn-edit-staff:hover {
+        background: #28395a;
+        color: #fff;
+        border-color: #28395a;
+        box-shadow: 0 4px 10px rgba(40, 57, 90, 0.2);
+    }
+</style>
+{% endblock %}

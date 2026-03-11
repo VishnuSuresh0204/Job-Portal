@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Users | Job Board{% endblock %}
+
+{% block content %}
+<!-- Hero Area Start-->
+<div class="slider-area">
+    <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Job Seekers Directory</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Area End -->
+
+<div class="user-listing-area pt-80 pb-120" style="background: #f4f6f9;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="d-flex justify-content-between align-items-center mb-40">
+                    <h2 style="color: #28395a; font-weight: 700; margin-bottom: 0;">Registered Job Seekers</h2>
+                    <div class="stats-counter" style="background: #fff; padding: 10px 20px; border-radius: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-weight: 600; color: #707b8e;">
+                        Total Users: <span style="color: #fb246a;">{{ users.count }}</span>
+                    </div>
+                </div>
+                
+                <div class="card border-0" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden;">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" style="background: #fff;">
+                                <thead style="background: #28395a; color: #fff;">
+                                    <tr>
+                                        <th scope="col" class="py-4 px-4 border-0 text-uppercase" style="font-size: 13px; letter-spacing: 1px; font-weight: 600;">Job Seeker</th>
+                                        <th scope="col" class="py-4 px-4 border-0 text-uppercase" style="font-size: 13px; letter-spacing: 1px; font-weight: 600;">Contact Info</th>
+                                        <th scope="col" class="py-4 px-4 border-0 text-uppercase" style="font-size: 13px; letter-spacing: 1px; font-weight: 600;">Activity</th>
+                                        <th scope="col" class="py-4 px-4 border-0 text-uppercase" style="font-size: 13px; letter-spacing: 1px; font-weight: 600;">Status</th>
+                                        <th scope="col" class="py-4 px-4 border-0 text-uppercase text-center" style="font-size: 13px; letter-spacing: 1px; font-weight: 600;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in users %}
+                                    <tr style="transition: all 0.2s ease;">
+                                        <td class="py-4 px-4 align-middle">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar mr-3" style="width: 45px; height: 45px; background: #f0f4f9; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: #28395a;">
+                                                    <i class="fas fa-user-circle fa-2x"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-0 text-dark font-weight-bold" style="font-size: 16px;">{{ user.username }}</h6>
+                                                    {% if user.full_name %}
+                                                    <p class="mb-0" style="color: #707b8e; font-size: 13px;">{{ user.full_name }}</p>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 align-middle">
+                                            <div style="font-size: 14px; color: #506172;">
+                                                <div class="mb-1"><i class="far fa-envelope mr-2" style="color: #fb246a; width: 16px;"></i>{{ user.email }}</div>
+                                                {% if user.phone %}
+                                                <div><i class="fas fa-phone-alt mr-2" style="color: #fb246a; width: 16px;"></i>{{ user.phone }}</div>
+                                                {% else %}
+                                                <div class="text-muted italic" style="font-size: 12px;">No phone added</div>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 align-middle">
+                                            <div style="font-size: 14px;">
+                                                <div class="mb-1" style="color: #506172;"><i class="far fa-calendar-alt mr-2" style="color: #fb246a; width: 16px;"></i>Joined: {{ user.date_joined|date:"M d, Y" }}</div>
+                                                <div class="font-weight-bold" style="color: #28395a;"><i class="fas fa-briefcase mr-2" style="color: #fb246a; width: 16px;"></i>{{ user.applications.count }} Applications</div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 align-middle">
+                                            {% if user.is_active %}
+                                                <span class="badge" style="background: rgba(40, 167, 69, 0.1); color: #28a745; border: 1px solid rgba(40, 167, 69, 0.2); padding: 8px 16px; border-radius: 50px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Active</span>
+                                            {% else %}
+                                                <span class="badge" style="background: rgba(220, 53, 69, 0.1); color: #dc3545; border: 1px solid rgba(220, 53, 69, 0.2); padding: 8px 16px; border-radius: 50px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Blocked</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="py-4 px-4 align-middle text-center">
+                                            <div class="d-flex justify-content-center">
+                                                {% if user.is_active %}
+                                                    <a href="{% url 'block_user' user.id %}" class="btn-action" style="background: #dc3545; color: #fff; padding: 10px 20px; font-size: 12px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: 0.3s;" onclick="return confirm('Are you sure you want to block this user?')">
+                                                        <i class="fas fa-ban mr-2"></i>Block
+                                                    </a>
+                                                {% else %}
+                                                    <a href="{% url 'unblock_user' user.id %}" class="btn-action" style="background: #28a745; color: #fff; padding: 10px 20px; font-size: 12px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: 0.3s;">
+                                                        <i class="fas fa-check-circle mr-2"></i>Unblock
+                                                    </a>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" class="text-center py-100">
+                                            <div style="opacity: 0.3;">
+                                                <i class="fas fa-users fa-4x mb-3"></i>
+                                                <h3>No registered job seekers yet</h3>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-50 text-center">
+                    <a href="{% url 'admin_dashboard' %}" class="btn" style="background: #fb246a; color: #fff; padding: 15px 40px; border-radius: 5px; font-weight: 600; text-transform: uppercase;">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f8faff !important;
+        transform: scale(1.002);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+    .btn-action:hover {
+        opacity: 0.85;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}

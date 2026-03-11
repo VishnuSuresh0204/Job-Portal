@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}My Applications | Job Board{% endblock %}
+
+{% block extra_css %}
+<style>
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    
+    .status-badge i {
+        margin-right: 6px;
+        font-size: 14px;
+    }
+    
+    /* Pending Status */
+    .status-PENDING { 
+        background-color: #fffbc8; 
+        color: #d39e00; 
+        border: 1px solid rgba(255, 193, 7, 0.3);
+    }
+    .status-PENDING i { color: #ffc107; }
+    
+    /* In Progress Status */
+    .status-IN_PROGRESS { 
+        background-color: #e0f8fb; 
+        color: #117a8b; 
+        border: 1px solid rgba(23, 162, 184, 0.3);
+    }
+    .status-IN_PROGRESS i { color: #17a2b8; }
+    
+    /* Shortlisted Status */
+    .status-SHORTLISTED { 
+        background-color: #e6f2ff; 
+        color: #0056b3; 
+        border: 1px solid rgba(0, 123, 255, 0.3);
+    }
+    .status-SHORTLISTED i { color: #007bff; }
+    
+    /* Approved Status */
+    .status-APPROVED { 
+        background-color: #e6f9ed; 
+        color: #1e7e34;
+        border: 1px solid rgba(40, 167, 69, 0.3);
+    }
+    .status-APPROVED i { color: #28a745; }
+    
+    /* Rejected Status */
+    .status-REJECTED { 
+        background-color: #fceceb; 
+        color: #bd2130;
+        border: 1px solid rgba(220, 53, 69, 0.3);
+    }
+    .status-REJECTED i { color: #dc3545; }
+
+    .application-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        border: 1px solid rgba(0,0,0,0.02);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .application-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+    
+    .application-card::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: #f4f6f9;
+        transition: background 0.3s ease;
+    }
+    
+    .application-card:hover::before {
+        background: #fb246a;
+    }
+    
+    .timeline-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #e1e8f5;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .timeline-dot.active {
+        background: #fb246a;
+        box-shadow: 0 0 0 4px rgba(251, 36, 106, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Area Start-->
+<div class="slider-area ">
+    <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Application Tracker</h2>
+                        <p class="text-white mt-2" style="font-size: 18px;">Monitor the progress of your submitted applications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Area End -->
+
+<div class="job-listing-area pt-80 pb-120" style="background: #f4f6f9;">
+    <div class="container">
+        
+        <div class="row mb-5 align-items-center">
+            <div class="col-md-6">
+                <h3 style="color: #28395a; font-weight: 800; margin: 0; font-size: 28px;">My Applications <span class="badge" style="background: rgba(251, 36, 106, 0.1); color: #fb246a; font-size: 16px; margin-left: 10px; vertical-align: middle;">{{ applications|length }}</span></h3>
+            </div>
+            <div class="col-md-6 text-md-right mt-3 mt-md-0">
+                <a href="{% url 'job_list' %}" class="btn" style="background: #fff; color: #28395a; border: 1px solid #e1e8f5; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 12px 25px; border-radius: 8px; font-weight: 600;"><i class="fas fa-search mr-2"></i>Find More Jobs</a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-xl-10">
+                {% if applications %}
+                    {% for app in applications %}
+                    <div class="application-card mb-4">
+                        <div class="row align-items-center">
+                            
+                            <!-- Job Info -->
+                            <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+                                <div class="d-flex align-items-start">
+                                    <div style="width: 60px; height: 60px; background: rgba(40, 57, 90, 0.05); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #28395a; flex-shrink: 0; margin-right: 20px; border: 1px solid rgba(40, 57, 90, 0.1);">
+                                        <i class="fas fa-building fa-2x opacity-50"></i>
+                                    </div>
+                                    <div>
+                                        <h4 style="color: #28395a; font-size: 22px; font-weight: 800; margin-bottom: 8px;">{{ app.job.title }}</h4>
+                                        <div class="company-info mb-3" style="display: flex; align-items: center;">
+                                            <span style="background: #f1f4f9; padding: 4px 12px; border-radius: 6px; font-weight: 600; color: #506172; font-size: 13px;">{{ app.job.client.username }}</span>
+                                            <span style="color: #a0b1cc; margin: 0 10px;">•</span>
+                                            <span style="color: #707b8e; font-size: 14px;"><i class="fas fa-map-marker-alt mr-1 text-danger"></i> {{ app.job.location }}</span>
+                                        </div>
+                                        
+                                        <ul class="d-flex flex-wrap gap-3 m-0 p-0 text-muted" style="list-style: none; font-size: 13px; font-weight: 500;">
+                                            <li><i class="far fa-clock mr-1 text-warning"></i> Applied {{ app.applied_at|timesince }} ago</li>
+                                            <li class="ml-3"><i class="fas fa-money-bill-wave mr-1 text-success"></i> {{ app.job.salary }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Application Status & Actions -->
+                            <div class="col-lg-6 col-md-12 pl-lg-5">
+                                <div class="p-4" style="background: #f8faff; border-radius: 12px; border: 1px solid #e1e8f5;">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span style="font-size: 13px; color: #707b8e; font-weight: 600; text-transform: uppercase;">Current Status</span>
+                                        <span class="status-badge status-{{ app.status }}">
+                                            {% if app.status == 'PENDING' %}<i class="fas fa-hourglass-half"></i>
+                                            {% elif app.status == 'IN_PROGRESS' %}<i class="fas fa-spinner fa-spin"></i>
+                                            {% elif app.status == 'SHORTLISTED' %}<i class="fas fa-star"></i>
+                                            {% elif app.status == 'APPROVED' %}<i class="fas fa-check-circle"></i>
+                                            {% elif app.status == 'REJECTED' %}<i class="fas fa-times-circle"></i>
+                                            {% endif %}
+                                            {{ app.status }}
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Simple Tracker visualization -->
+                                    <div class="mt-4 mb-2 position-relative">
+                                        <div style="position: absolute; top: 5px; left: 15px; right: 15px; height: 2px; background: #e1e8f5; z-index: 1;"></div>
+                                        
+                                        <div class="d-flex justify-content-between position-relative z-index-2">
+                                            <div class="text-center" style="width: 30px;">
+                                                <div class="timeline-dot active mx-auto"></div>
+                                                <div class="mt-2" style="font-size: 10px; font-weight: 700; color: #28395a;">Sent</div>
+                                            </div>
+                                            
+                                            <div class="text-center" style="width: 40px;">
+                                                <div class="timeline-dot {% if app.status != 'PENDING' %}active{% endif %} mx-auto"></div>
+                                                <div class="mt-2" style="font-size: 10px; font-weight: 700; color: {% if app.status != 'PENDING' %}#28395a{% else %}#a0b1cc{% endif %};">Review</div>
+                                            </div>
+                                            
+                                            <div class="text-center" style="width: 40px;">
+                                                <div class="timeline-dot {% if app.status == 'APPROVED' or app.status == 'REJECTED' %}active{% endif %} mx-auto" {% if app.status == 'REJECTED' %}style="background: #dc3545; box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.2);"{% elif app.status == 'APPROVED' %}style="background: #28a745; box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.2);"{% endif %}></div>
+                                                <div class="mt-2" style="font-size: 10px; font-weight: 700; color: {% if app.status == 'APPROVED' %}#28a745{% elif app.status == 'REJECTED' %}#dc3545{% else %}#a0b1cc{% endif %};">Decision</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    {% if app.resume %}
+                                    <div class="mt-3 text-right">
+                                        <a href="{{ app.resume.url }}" target="_blank" class="btn btn-sm" style="background: #fff; color: #506172; border: 1px solid #e1e8f5; font-size: 12px; font-weight: 600; padding: 6px 15px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
+                                            <i class="fas fa-file-pdf mr-1 text-danger"></i> View Resume
+                                        </a>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-5" style="background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); padding: 80px 40px !important;">
+                        <div style="opacity: 0.1; margin-bottom: 25px;">
+                            <i class="fas fa-folder-open fa-5x" style="color: #28395a;"></i>
+                        </div>
+                        <h3 style="color: #28395a; font-weight: 800; margin-bottom: 15px; font-size: 26px;">No Applications Yet</h3>
+                        <p style="color: #707b8e; font-size: 16px; margin-bottom: 30px; max-width: 450px; margin-left: auto; margin-right: auto;">It looks like you haven't applied to any jobs. Start exploring opportunities to find your next great role.</p>
+                        <a href="{% url 'job_list' %}" class="btn" style="background: #fb246a; color: #fff; padding: 15px 35px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 5px 15px rgba(251, 36, 106, 0.3);">Browse Jobs Now</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

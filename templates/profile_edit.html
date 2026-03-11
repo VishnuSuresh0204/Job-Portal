@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Edit Profile | Job Board{% endblock %}
+
+{% block content %}
+    <!-- Hero Area Start-->
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Edit Profile</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Area End -->
+
+    <div class="job-listing-area pt-80 pb-80">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7 col-lg-9">
+                    <div class="profile-card p-4 p-md-5" style="background: #fff; border: 1px solid #f0f0f0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                        <div class="mb-40">
+                            <h2 style="color: #28395a; font-weight: 700; margin-bottom: 5px;">Edit Profile</h2>
+                            <p style="color: #707b8e; font-size: 14px;">Update your personal information below</p>
+                        </div>
+                        
+                        <form action="{% url 'profile_edit' %}" method="post">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-12 mb-25">
+                                    <label style="color: #28395a; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Username (Read-only)</label>
+                                    <input type="text" class="form-control" value="{{ user.username }}" readonly style="background: #f8f9fa; cursor: not-allowed; padding: 25px 15px; border-radius: 5px; border: 1px solid #e1e1e1; font-size: 14px;">
+                                </div>
+                                
+                                <div class="col-12 mb-25">
+                                    <label style="color: #28395a; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Email Address (Read-only)</label>
+                                    <input type="email" class="form-control" value="{{ user.email }}" readonly style="background: #f8f9fa; cursor: not-allowed; padding: 25px 15px; border-radius: 5px; border: 1px solid #e1e1e1; font-size: 14px;">
+                                </div>
+
+                                <div class="col-12 mb-25">
+                                    <label style="color: #28395a; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Full Name</label>
+                                    <input type="text" name="full_name" class="form-control" value="{{ user.full_name|default:'' }}" placeholder="Enter your full name" style="padding: 25px 15px; border-radius: 5px; border: 1px solid #e1e1e1; font-size: 14px;" required>
+                                </div>
+
+                                <div class="col-12 mb-25">
+                                    <label style="color: #28395a; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Phone Number</label>
+                                    <input type="text" name="phone" class="form-control" value="{{ user.phone|default:'' }}" placeholder="Enter your phone number" style="padding: 25px 15px; border-radius: 5px; border: 1px solid #e1e1e1; font-size: 14px;" required>
+                                </div>
+
+                                <div class="col-12 mb-30">
+                                    <label style="color: #28395a; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Address</label>
+                                    <textarea name="address" class="form-control" rows="4" placeholder="Enter your full address" style="padding: 15px; border-radius: 5px; border: 1px solid #e1e1e1; font-size: 14px;" required>{{ user.address|default:'' }}</textarea>
+                                </div>
+
+                                <div class="col-12 mt-10">
+                                    <div class="d-flex flex-wrap">
+                                        <button type="submit" class="btn mr-2 mb-3" style="background: #fb246a; color: #fff; padding: 15px 40px; border-radius: 5px; font-weight: 600; flex: 1; min-width: 150px; text-transform: uppercase; font-size: 14px;">Save Changes</button>
+                                        <a href="{% url 'profile_view' %}" class="btn mb-3" style="background: #28395a; color: #fff; padding: 15px 40px; border-radius: 5px; font-weight: 600; flex: 1; min-width: 150px; text-align: center; text-transform: uppercase; font-size: 14px;">Cancel</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

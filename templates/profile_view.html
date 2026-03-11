@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}My Profile | Job Board{% endblock %}
+
+{% block content %}
+    <!-- Hero Area Start-->
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>My Profile</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Area End -->
+
+    <div class="job-listing-area pt-80 pb-80">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7 col-lg-9">
+                    <div class="profile-card p-4 p-md-5" style="background: #fff; border: 1px solid #f0f0f0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                        <div class="d-flex justify-content-between align-items-start mb-40">
+                            <div>
+                                <h2 style="color: #28395a; margin-bottom: 5px; font-weight: 700;">Profile Information</h2>
+                                <p style="color: #707b8e; font-size: 14px;">Manage your account details and settings</p>
+                            </div>
+                            <a href="{% url 'profile_edit' %}" class="btn" style="background: #fb246a; color: #fff; padding: 12px 25px; border-radius: 5px; font-weight: 600; font-size: 14px; text-transform: none;">Edit Profile</a>
+                        </div>
+                        
+                        <div class="profile-details">
+                            <div class="row mb-4 pb-3" style="border-bottom: 1px solid #f8f9fa;">
+                                <div class="col-md-4">
+                                    <p style="color: #707b8e; font-size: 13px; margin-bottom: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Username</p>
+                                </div>
+                                <div class="col-md-8">
+                                    <h4 style="color: #28395a; font-weight: 600; font-size: 18px;">{{ user.username }}</h4>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4 pb-3" style="border-bottom: 1px solid #f8f9fa;">
+                                <div class="col-md-4">
+                                    <p style="color: #707b8e; font-size: 13px; margin-bottom: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Full Name</p>
+                                </div>
+                                <div class="col-md-8">
+                                    <h4 style="color: #28395a; font-weight: 600; font-size: 18px;">{{ user.full_name|default:"Not Provided" }}</h4>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4 pb-3" style="border-bottom: 1px solid #f8f9fa;">
+                                <div class="col-md-4">
+                                    <p style="color: #707b8e; font-size: 13px; margin-bottom: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Email Address</p>
+                                </div>
+                                <div class="col-md-8">
+                                    <h4 style="color: #28395a; font-weight: 600; font-size: 18px;">{{ user.email }}</h4>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4 pb-3" style="border-bottom: 1px solid #f8f9fa;">
+                                <div class="col-md-4">
+                                    <p style="color: #707b8e; font-size: 13px; margin-bottom: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Phone Number</p>
+                                </div>
+                                <div class="col-md-8">
+                                    <h4 style="color: #28395a; font-weight: 600; font-size: 18px;">{{ user.phone|default:"Not Provided" }}</h4>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4 pb-3" style="border-bottom: 1px solid #f8f9fa;">
+                                <div class="col-md-4">
+                                    <p style="color: #707b8e; font-size: 13px; margin-bottom: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Address</p>
+                                </div>
+                                <div class="col-md-8">
+                                    <h4 style="color: #28395a; font-weight: 600; font-size: 16px; line-height: 1.6;">{{ user.address|default:"Not Provided"|linebreaksbr }}</h4>
+                                </div>
+                            </div>
+
+                            <div class="row align-items-center">
+                                <div class="col-md-4">
+                                    <p style="color: #707b8e; font-size: 13px; margin-bottom: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Account Role</p>
+                                </div>
+                                <div class="col-md-8">
+                                    <span class="badge" style="background: rgba(40, 57, 90, 0.1); color: #28395a; padding: 8px 15px; border-radius: 5px; font-weight: 600; font-size: 12px; text-transform: uppercase;">{{ user.role }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

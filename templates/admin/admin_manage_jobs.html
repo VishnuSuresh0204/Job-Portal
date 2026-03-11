@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage Jobs | Job Board{% endblock %}
+
+{% block content %}
+<!-- Hero Area Start-->
+<div class="slider-area">
+    <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Job Moderation Center</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Area End -->
+
+<div class="job-listing-area pt-80 pb-120" style="background: #f4f6f9;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-10 offset-xl-1">
+                <div class="d-flex justify-content-between align-items-center mb-40">
+                    <h2 style="color: #28395a; font-weight: 700; margin-bottom: 0;">Job Approval Management</h2>
+                    <div class="filter-buttons d-flex" style="background: #fff; padding: 5px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <a href="?status=PENDING" class="filter-tab {% if current_status == 'PENDING' %}active{% endif %}">Pending</a>
+                        <a href="?status=APPROVED" class="filter-tab {% if current_status == 'APPROVED' %}active{% endif %}">Approved</a>
+                        <a href="?status=REJECTED" class="filter-tab {% if current_status == 'REJECTED' %}active{% endif %}">Rejected</a>
+                    </div>
+                </div>
+
+                {% if jobs %}
+                    {% for job in jobs %}
+                    <div class="single-job-card mb-30 p-4" style="background: #fff; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.02);">
+                        <div class="row align-items-center">
+                            <div class="col-lg-8">
+                                <div class="job-tittle">
+                                    <div class="d-flex align-items-center mb-15">
+                                        <h4 style="color: #28395a; font-size: 22px; font-weight: 700; margin-bottom: 0; margin-right: 15px;">{{ job.title }}</h4>
+                                        <div style="background: rgba(40, 57, 90, 0.05); color: #28395a; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">
+                                            <i class="fas fa-building mr-1"></i> {{ job.client.username }}
+                                        </div>
+                                    </div>
+                                    <ul class="d-flex flex-wrap mb-20" style="list-style: none; padding: 0;">
+                                        <li class="mr-4 text-muted" style="font-size: 14px;"><i class="fas fa-map-marker-alt mr-2" style="color: #fb246a;"></i>{{ job.location }}</li>
+                                        <li class="mr-4 text-muted" style="font-size: 14px;"><i class="fas fa-wallet mr-2" style="color: #fb246a;"></i>{{ job.salary }}</li>
+                                        <li class="text-muted" style="font-size: 14px;"><i class="far fa-clock mr-2" style="color: #fb246a;"></i>{{ job.created_at|date:"M d, Y" }}</li>
+                                    </ul>
+                                    <p style="color: #707b8e; font-size: 14px; line-height: 1.6; margin-bottom: 0;">{{ job.description|truncatewords:30 }}</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 text-lg-right mt-3 mt-lg-0">
+                                <div class="action-links d-flex flex-column align-items-lg-end">
+                                    {% if job.status == 'PENDING' %}
+                                        <a href="{% url 'admin_approve_job' job.id %}" class="btn-approve mb-2">
+                                            <i class="fas fa-check mr-2"></i>Approve
+                                        </a>
+                                        <a href="{% url 'admin_reject_job' job.id %}" class="btn-reject">
+                                            <i class="fas fa-times mr-2"></i>Reject
+                                        </a>
+                                    {% elif job.status == 'APPROVED' %}
+                                        <div class="status-badge approved mb-2">
+                                            APPROVED
+                                        </div>
+                                        <a href="{% url 'admin_reject_job' job.id %}" class="switch-link">Switch to Reject</a>
+                                    {% elif job.status == 'REJECTED' %}
+                                        <div class="status-badge rejected mb-2">
+                                            REJECTED
+                                        </div>
+                                        <a href="{% url 'admin_approve_job' job.id %}" class="switch-link">Switch to Approve</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-100" style="background: #fff; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+                        <div style="opacity: 0.2;">
+                            <i class="fas fa-clipboard-check fa-4x mb-4"></i>
+                            <h3 style="color: #28395a;">Clear for now!</h3>
+                            <p>No jobs are currently in "{{ current_status }}" status.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="mt-50 text-center">
+            <a href="{% url 'admin_dashboard' %}" class="btn" style="background: #28395a; color: #fff; padding: 15px 40px; border-radius: 5px; font-weight: 600; text-transform: uppercase;">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .filter-tab {
+        padding: 10px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.3s;
+        color: #707b8e;
+    }
+    .filter-tab.active {
+        background: #fb246a;
+        color: #fff !important;
+    }
+    .filter-tab:hover:not(.active) {
+        background: #f8f9fa;
+        color: #fb246a;
+    }
+    .single-job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08) !important;
+    }
+    .btn-approve, .btn-reject {
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-decoration: none;
+        width: 160px;
+        text-align: center;
+        transition: 0.3s;
+        color: #fff;
+    }
+    .btn-approve {
+        background: #28a745;
+    }
+    .btn-reject {
+        background: #dc3545;
+    }
+    .btn-approve:hover {
+        opacity: 0.9;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        color: #fff;
+    }
+    .btn-reject:hover {
+        opacity: 0.9;
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        color: #fff;
+    }
+    .status-badge {
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 700;
+        width: 160px;
+        text-align: center;
+        font-size: 13px;
+    }
+    .status-badge.approved {
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+        border: 1px solid rgba(40, 167, 69, 0.2);
+    }
+    .status-badge.rejected {
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+        border: 1px solid rgba(220, 53, 69, 0.2);
+    }
+    .switch-link {
+        color: #707b8e;
+        font-size: 12px;
+        text-decoration: underline;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}

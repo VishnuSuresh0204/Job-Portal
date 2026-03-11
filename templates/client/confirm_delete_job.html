@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Delete Job | Job Board{% endblock %}
+
+{% block content %}
+    <!-- Hero Area Start-->
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Delete Job</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Area End -->
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 text-center">
+                    <div class="section-tittle mb-50">
+                        <h2>Are you sure?</h2>
+                        <p>You are about to delete the job: <strong>{{ job.title }}</strong></p>
+                        <p class="text-danger">This action cannot be undone.</p>
+                    </div>
+                    <form action="{% url 'delete_job' job.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="button button-contactForm boxed-btn w-100" style="background: #fb246a; border-color: #fb246a;">Confirm Delete</button>
+                    </form>
+                    <a href="{% url 'view_added_jobs' %}" class="btn head-btn1 mt-20 w-100">Cancel and Go Back</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

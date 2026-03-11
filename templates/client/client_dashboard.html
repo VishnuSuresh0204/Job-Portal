@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Employer Dashboard | Job Board{% endblock %}
+
+{% block content %}
+<!-- Hero Area Start-->
+<div class="slider-area">
+    <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Employer Dashboard</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Area End -->
+
+<div class="employer-dashboard-area pt-80 pb-120" style="background: #f4f6f9;">
+    <div class="container">
+        <div class="row mb-50">
+            <div class="col-12">
+                <div class="welcome-card p-40" style="background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <h2 style="color: #28395a; font-weight: 700; margin-bottom: 5px;">Hello, {{ user.username }}!</h2>
+                        <p style="color: #707b8e; font-size: 16px; margin-bottom: 0;">Manage your postings and find the perfect talent for your team.</p>
+                    </div>
+                    <div class="role-badge" style="background: rgba(30, 224, 189, 0.1); color: #1ee0bd; padding: 10px 20px; border-radius: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 12px;">
+                        Employer Account
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-50">
+            <!-- Posted Jobs -->
+            <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="stats-card mb-30" style="background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.04); transition: transform 0.3s ease; height: 100%;">
+                    <div class="icon-box mb-20" style="width: 50px; height: 50px; background: rgba(251, 36, 106, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fb246a;">
+                        <i class="fas fa-briefcase fa-lg"></i>
+                    </div>
+                    <h5 style="color: #707b8e; font-weight: 600; font-size: 12px; text-transform: uppercase;">Posted Jobs</h5>
+                    <h2 style="color: #28395a; font-weight: 800; font-size: 32px; margin-bottom: 0;">{{ total_jobs }}</h2>
+                </div>
+            </div>
+
+            <!-- Total Applications -->
+            <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="stats-card mb-30" style="background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.04); transition: transform 0.3s ease; height: 100%;">
+                    <div class="icon-box mb-20" style="width: 50px; height: 50px; background: rgba(0, 123, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #007bff;">
+                        <i class="fas fa-file-alt fa-lg"></i>
+                    </div>
+                    <h5 style="color: #707b8e; font-weight: 600; font-size: 12px; text-transform: uppercase;">Total Apps</h5>
+                    <h2 style="color: #28395a; font-weight: 800; font-size: 32px; margin-bottom: 0;">{{ total_applications }}</h2>
+                </div>
+            </div>
+
+            <!-- Pending Review -->
+            <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="stats-card mb-30" style="background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.04); transition: transform 0.3s ease; height: 100%;">
+                    <div class="icon-box mb-20" style="width: 50px; height: 50px; background: rgba(255, 193, 7, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ffc107;">
+                        <i class="fas fa-hourglass-half fa-lg"></i>
+                    </div>
+                    <h5 style="color: #707b8e; font-weight: 600; font-size: 12px; text-transform: uppercase;">Pending Review</h5>
+                    <h2 style="color: #28395a; font-weight: 800; font-size: 32px; margin-bottom: 0;">{{ pending_applications }}</h2>
+                </div>
+            </div>
+
+            <!-- Team Members -->
+            <div class="col-xl-3 col-lg-3 col-md-6">
+                <div class="stats-card mb-30" style="background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.04); transition: transform 0.3s ease; height: 100%;">
+                    <div class="icon-box mb-20" style="width: 50px; height: 50px; background: rgba(40, 167, 69, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #28a745;">
+                        <i class="fas fa-user-tie fa-lg"></i>
+                    </div>
+                    <h5 style="color: #707b8e; font-weight: 600; font-size: 12px; text-transform: uppercase;">Team Members</h5>
+                    <h2 style="color: #28395a; font-weight: 800; font-size: 32px; margin-bottom: 0;">{{ total_staff }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <h3 style="color: #28395a; font-weight: 700; margin-bottom: 30px;">Quick Actions</h3>
+            </div>
+            
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <a href="{% url 'add_job' %}" class="action-card mb-30 d-block text-decoration-none" style="background: #fb246a; padding: 40px; border-radius: 20px; color: #fff; position: relative; overflow: hidden; transition: 0.3s;">
+                    <div class="action-icon mb-20">
+                        <i class="fas fa-plus-circle fa-2x"></i>
+                    </div>
+                    <h4 style="font-weight: 700;">Post New Job</h4>
+                    <p style="opacity: 0.8; margin-bottom: 0;">Create a new opportunity for potential candidates.</p>
+                </a>
+            </div>
+
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <a href="{% url 'view_added_jobs' %}" class="action-card mb-30 d-block text-decoration-none" style="background: #28395a; padding: 40px; border-radius: 20px; color: #fff; position: relative; overflow: hidden; transition: 0.3s;">
+                    <div class="action-icon mb-20">
+                        <i class="fas fa-tasks fa-2x"></i>
+                    </div>
+                    <h4 style="font-weight: 700;">Manage Postings</h4>
+                    <p style="opacity: 0.8; margin-bottom: 0;">View or edit your current job listings.</p>
+                </a>
+            </div>
+
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <a href="{% url 'view_applications' %}" class="action-card mb-30 d-block text-decoration-none" style="background: #fff; border: 1px solid #ededed; padding: 40px; border-radius: 20px; color: #28395a; position: relative; overflow: hidden; transition: 0.3s;">
+                    <div class="action-icon mb-20" style="color: #fb246a;">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <h4 style="font-weight: 700;">View Applications</h4>
+                    <p style="color: #707b8e; margin-bottom: 0;">Review candidates who applied for your jobs.</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stats-card:hover { transform: translateY(-5px); }
+    .action-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+</style>
+{% endblock %}

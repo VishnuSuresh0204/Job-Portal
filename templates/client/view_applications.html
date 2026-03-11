@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Received Applications | Job Board{% endblock %}
+
+{% block content %}
+<!-- Hero Area Start-->
+<div class="slider-area">
+    <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'img/hero/about.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Received Applications</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Area End -->
+
+<div class="job-listing-area pt-80 pb-120" style="background: #f4f6f9;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="d-flex justify-content-between align-items-center mb-40">
+                    <div>
+                        <h2 style="color: #28395a; font-weight: 700; margin-bottom: 5px;">
+                            {% if selected_job %}
+                                Candidates for: <span style="color: #fb246a;">{{ selected_job.title }}</span>
+                            {% else %}
+                                Applicant Tracking
+                            {% endif %}
+                        </h2>
+                        <p style="color: #707b8e; font-size: 14px; margin-bottom: 0;">Review and manage the talented individuals applying to your team.</p>
+                    </div>
+                    {% if selected_job %}
+                        <a href="{% url 'view_applications' %}" class="btn" style="background: rgba(40, 57, 90, 0.05); color: #28395a; padding: 12px 25px; border-radius: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                            View All Jobs
+                        </a>
+                    {% endif %}
+                </div>
+                
+                {% if applications %}
+                    <div class="premium-table-wrapper" style="background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden;">
+                        <div class="table-responsive">
+                            <table class="table mb-0 premium-table">
+                                <thead style="background: #f8faff; border-bottom: 2px solid #e1e8f5;">
+                                    <tr>
+                                        <th class="border-0 py-4 px-4 font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Applicant Details</th>
+                                        <th class="border-0 py-4 px-4 font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Role Applied For</th>
+                                        <th class="border-0 py-4 px-4 font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Date</th>
+                                        <th class="border-0 py-4 px-4 font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Status</th>
+                                        <th class="border-0 py-4 px-4 text-right font-weight-600" style="color: #28395a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for app in applications %}
+                                    <tr class="premium-row" style="transition: all 0.3s ease; border-bottom: 1px solid #f4f6f9;">
+                                        <td class="py-4 px-4 align-middle">
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-avatar" style="width: 50px; height: 50px; background: rgba(251, 36, 106, 0.1); color: #fb246a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; margin-right: 15px;">
+                                                    {{ app.full_name|make_list|first|upper }}
+                                                </div>
+                                                <div>
+                                                    <span class="d-block font-weight-bold mb-1" style="color: #28395a; font-size: 16px;">{{ app.full_name }}</span>
+                                                    <span style="color: #707b8e; font-size: 13px;"><i class="fas fa-envelope mr-1"></i>{{ app.user.email }}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 align-middle">
+                                            <div class="d-inline-flex align-items-center" style="background: rgba(40, 57, 90, 0.05); padding: 5px 15px; border-radius: 8px;">
+                                                <i class="fas fa-briefcase text-muted mr-2"></i>
+                                                <span class="font-weight-600" style="color: #28395a; font-size: 14px;">{{ app.job.title }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 align-middle">
+                                            <div style="color: #506172; font-size: 14px; font-weight: 500;">
+                                                <i class="far fa-calendar-alt text-muted mr-2"></i>{{ app.applied_at|date:"M d, Y" }}
+                                            </div>
+                                            <div style="color: #a0abb8; font-size: 12px; margin-top: 2px;">
+                                                {{ app.applied_at|timesince }} ago
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 align-middle">
+                                            {% if app.status == 'PENDING' %}
+                                                <span class="premium-badge badge-pending">Pending</span>
+                                            {% elif app.status == 'IN_PROGRESS' %}
+                                                <span class="premium-badge badge-progress">In Progress</span>
+                                            {% elif app.status == 'SHORTLISTED' %}
+                                                <span class="premium-badge badge-shortlisted">Shortlisted</span>
+                                            {% elif app.status == 'APPROVED' %}
+                                                <span class="premium-badge badge-approved">Hired</span>
+                                            {% elif app.status == 'REJECTED' %}
+                                                <span class="premium-badge badge-rejected">Rejected</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="py-4 px-4 align-middle text-right">
+                                            <a href="{% url 'application_detail' app.id %}" class="btn-view-app">
+                                                Review
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="text-center py-100" style="background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                        <div style="opacity: 0.2;">
+                            <i class="fas fa-folder-open fa-5x mb-4" style="color: #28395a;"></i>
+                            <h3 style="color: #28395a; font-weight: 700;">No Candidates Found</h3>
+                            <p style="color: #707b8e; font-size: 16px;">We haven't received any applications for your active postings yet.</p>
+                        </div>
+                        <a href="{% url 'add_job' %}" class="btn mt-4 shadow-sm" style="background: #fb246a; color: #fff; padding: 12px 30px; border-radius: 8px; font-weight: 600;">Post Another Job</a>
+                    </div>
+                {% endif %}
+                
+                <div class="mt-50 text-center">
+                    <a href="{% url 'client_dashboard' %}" class="btn" style="background: #28395a; color: #fff; padding: 15px 40px; border-radius: 5px; font-weight: 600; text-transform: uppercase;">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .premium-row:hover {
+        background: #f8faff !important;
+        transform: scale(1.01);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+    
+    .premium-badge {
+        padding: 8px 15px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .badge-pending { background: rgba(255, 193, 7, 0.1); color: #d39e00; border: 1px solid rgba(255, 193, 7, 0.2); }
+    .badge-progress { background: rgba(23, 162, 184, 0.1); color: #117a8b; border: 1px solid rgba(23, 162, 184, 0.2); }
+    .badge-shortlisted { background: rgba(0, 123, 255, 0.1); color: #0056b3; border: 1px solid rgba(0, 123, 255, 0.2); }
+    .badge-approved { background: rgba(40, 167, 69, 0.1); color: #28a745; border: 1px solid rgba(40, 167, 69, 0.2); }
+    .badge-rejected { background: rgba(220, 53, 69, 0.1); color: #dc3545; border: 1px solid rgba(220, 53, 69, 0.2); }
+    
+    .btn-view-app {
+        background: #fff;
+        color: #fb246a;
+        border: 1px solid #fb246a;
+        padding: 8px 20px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+    
+    .btn-view-app:hover {
+        background: #fb246a;
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(251, 36, 106, 0.2);
+    }
+</style>
+{% endblock %}
